@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — Future of Blogging</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- BG Effects -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar" style="display:none;">
+  <span class="nav-logo" onclick="showPage('home')">NEX<span>US</span></span>
+  <ul class="nav-links">
+    <li><a id="nav-home" onclick="showPage('home')" class="active">Home</a></li>
+    <li><a id="nav-blog" onclick="showPage('blog')">Stories</a></li>
+    <li><a id="nav-dashboard" onclick="showPage('dashboard')" id="nav-dashboard-li" style="display:none;">Dashboard</a></li>
+    <li><a id="nav-admin" onclick="showPage('admin')" style="display:none;">Admin</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span id="theme-icon">☀️</span>
+    </button>
+    <span class="nav-user">
+      <div class="nav-avatar" id="nav-avatar">A</div>
+      <span id="nav-username">User</span>
+    </span>
+    <button class="btn btn-cyan" onclick="openEditor()">+ Write</button>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE: INTRO (Landing) ═══════════ -->
+<div class="page active" id="page-intro">
+  <div class="intro-page">
+    <div class="intro-nav">
+      <span class="nav-logo" style="font-family:var(--f-display);font-size:24px;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">NEX<span style="-webkit-text-fill-color:var(--neon-pink);color:var(--neon-pink);">US</span></span>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <button class="theme-toggle" onclick="toggleTheme()"><span id="intro-theme-icon">☀️</span></button>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Sign In</button>
+        <button class="btn btn-cyan" onclick="showPage('register')">Get Started →</button>
+      </div>
+    </div>
+
+    <div class="intro-hero">
+      <div class="intro-badge anim-fade-up"><span class="dot"></span>NEXUS BLOG v2.0 — NOW LIVE</div>
+      <h1 class="intro-title anim-fade-up" style="animation-delay:.1s;">
+        <span class="line1">The Future of</span>
+        <span class="line2">Storytelling</span>
+      </h1>
+      <p class="intro-sub anim-fade-up" style="animation-delay:.2s;">
+        A neon-powered blogging platform for writers who dare to think differently. Publish ideas. Build audiences. Shape the narrative.
+      </p>
+      <div class="intro-actions anim-fade-up" style="animation-delay:.3s;">
+        <button class="btn btn-cyan btn-lg" onclick="showPage('register')">Start Writing Free →</button>
+        <button class="btn btn-outline-cyan btn-lg" onclick="showPage('login')">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="intro-features anim-fade-up" style="animation-delay:.4s;">
+      <div class="intro-feat-card">
+        <div class="feat-icon" style="color:var(--neon-cyan);">✍️</div>
+        <h3>Rich Editor</h3>
+        <p>Markdown-powered writing experience with live preview and image uploads.</p>
+      </div>
+      <div class="intro-feat-card">
+        <div class="feat-icon" style="color:var(--neon-purple);">📊</div>
+        <h3>Real Analytics</h3>
+        <p>Track views, likes, and comments. Understand your audience in real time.</p>
+      </div>
+      <div class="intro-feat-card">
+        <div class="feat-icon" style="color:var(--neon-green);">🚀</div>
+        <h3>MongoDB Powered</h3>
+        <p>Lightning-fast MongoDB Atlas backend for seamless publish and discovery.</p>
+      </div>
+      <div class="intro-feat-card">
+        <div class="feat-icon" style="color:var(--neon-pink);">🔒</div>
+        <h3>Secure Auth</h3>
+        <p>Your account, your data. Private and secure from the ground up.</p>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="featured-strip" style="margin-top:60px;">
+      <div class="strip-track">
+        <span class="strip-item"><span>✦</span> TECHNOLOGY</span>
+        <span class="strip-item"><span>✦</span> DESIGN THINKING</span>
+        <span class="strip-item"><span>✦</span> ARTIFICIAL INTELLIGENCE</span>
+        <span class="strip-item"><span>✦</span> SCIENCE & NATURE</span>
+        <span class="strip-item"><span>✦</span> CULTURE & SOCIETY</span>
+        <span class="strip-item"><span>✦</span> PHILOSOPHY</span>
+        <span class="strip-item"><span>✦</span> STARTUP LIFE</span>
+        <span class="strip-item"><span>✦</span> TECHNOLOGY</span>
+        <span class="strip-item"><span>✦</span> DESIGN THINKING</span>
+        <span class="strip-item"><span>✦</span> ARTIFICIAL INTELLIGENCE</span>
+        <span class="strip-item"><span>✦</span> SCIENCE & NATURE</span>
+        <span class="strip-item"><span>✦</span> CULTURE & SOCIETY</span>
+        <span class="strip-item"><span>✦</span> PHILOSOPHY</span>
+        <span class="strip-item"><span>✦</span> STARTUP LIFE</span>
+      </div>
+    </div>
+
+    <div class="intro-footer">
+      <p style="font-family:var(--f-mono);font-size:11px;color:var(--text-dim);">© 2025 <span style="color:var(--neon-cyan);">NEXUS</span> — Built for the bold</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: LOGIN ═══════════ -->
+<div class="page" id="page-login">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-content">
+        <div class="auth-brand">
+          <span class="grad">NEX</span>US<br/>
+          <span style="font-size:22px;font-weight:400;color:var(--text-muted);">Blog Platform</span>
+        </div>
+        <p class="auth-tagline">The next-generation space for writers, thinkers, and storytellers. Publish ideas that resonate.</p>
+        <div class="auth-features">
+          <div class="auth-feat"><div class="auth-feat-icon c">✍️</div><span>Rich editor with markdown & live preview</span></div>
+          <div class="auth-feat"><div class="auth-feat-icon p">📊</div><span>Real-time analytics & engagement tracking</span></div>
+          <div class="auth-feat"><div class="auth-feat-icon g">🚀</div><span>Powered by MongoDB Atlas for lightning speed</span></div>
+        </div>
+        <div style="margin-top:40px;">
+          <a onclick="showPage('intro')" style="font-family:var(--f-mono);font-size:12px;color:var(--text-dim);cursor:pointer;text-decoration:none;">← Back to home</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-box anim-fade-up">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+          <button class="theme-toggle" onclick="toggleTheme()"><span class="theme-icon-ref">☀️</span></button>
+        </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">New here? <a onclick="showPage('register')">Create an account →</a></p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="form-input-icon">
+            <span class="icon">✉️</span>
+            <input class="form-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-icon">
+            <span class="icon">🔒</span>
+            <input class="form-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          </div>
+        </div>
+        <div class="remember-row">
+          <label><input type="checkbox" id="remember-me"/> Remember me</label>
+          <a class="forgot-link" onclick="toast('Password reset: contact admin','info')">Forgot password?</a>
+        </div>
+        <button class="btn btn-cyan btn-lg" style="width:100%;justify-content:center;display:flex;" onclick="doLogin()">Sign In →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: REGISTER ═══════════ -->
+<div class="page" id="page-register">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-content">
+        <div class="auth-brand"><span class="grad">Join</span><br/><span style="font-size:20px;font-weight:400;color:var(--text-muted);">NEXUSBlog today</span></div>
+        <p class="auth-tagline">Start your writing journey. Connect with readers worldwide. Your voice matters.</p>
+        <div class="auth-features">
+          <div class="auth-feat"><div class="auth-feat-icon c">🌐</div><span>Reach global audience instantly</span></div>
+          <div class="auth-feat"><div class="auth-feat-icon p">💬</div><span>Engage with readers via comments</span></div>
+          <div class="auth-feat"><div class="auth-feat-icon g">🔒</div><span>Secure, private, and always yours</span></div>
+        </div>
+        <div style="margin-top:40px;">
+          <a onclick="showPage('intro')" style="font-family:var(--f-mono);font-size:12px;color:var(--text-dim);cursor:pointer;text-decoration:none;">← Back to home</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-box anim-fade-up">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+          <button class="theme-toggle" onclick="toggleTheme()"><span class="theme-icon-ref">☀️</span></button>
+        </div>
+        <h1 class="auth-title">Create account</h1>
+        <p class="auth-subtitle">Already have one? <a onclick="showPage('login')">Sign in →</a></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" id="reg-fname" type="text" placeholder="John"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" id="reg-lname" type="text" placeholder="Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="form-input-icon">
+            <span class="icon">✉️</span>
+            <input class="form-input" id="reg-email" type="email" placeholder="you@example.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <div class="form-input-icon">
+            <span class="icon">@</span>
+            <input class="form-input" id="reg-username" type="text" placeholder="cool_writer"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-icon">
+            <span class="icon">🔒</span>
+            <input class="form-input" id="reg-password" type="password" placeholder="min 6 characters"/>
+          </div>
+        </div>
+        <button class="btn btn-purple btn-lg" style="width:100%;display:flex;justify-content:center;" onclick="doRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: HOME ═══════════ -->
+<div class="page" id="page-home">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span>NOW LIVE — NEXUS BLOG v2.0</div>
+    <h1 class="hero-title">
+      <span class="line1">Write Bold.</span>
+      <span class="line2">Think Deeper.</span>
+    </h1>
+    <p class="hero-sub">NEXUS is where visionary writers publish ideas that move the world. Neon-powered, MongoDB-backed, built for the future.</p>
+    <div class="hero-actions">
+      <button class="btn btn-cyan btn-lg" onclick="showPage('blog')">Explore Stories</button>
+      <button class="btn btn-outline-cyan btn-lg" onclick="openEditor()">Start Writing</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" id="hs-posts">—</span><span class="hero-stat-label">Stories</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="hs-views">—</span><span class="hero-stat-label">Reads</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="hs-likes">—</span><span class="hero-stat-label">Likes</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="hs-comments">—</span><span class="hero-stat-label">Comments</span></div>
+    </div>
+    <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
+  </section>
+  <div class="featured-strip">
+    <div class="strip-track">
+      <span class="strip-item"><span>✦</span> TECHNOLOGY</span>
+      <span class="strip-item"><span>✦</span> DESIGN THINKING</span>
+      <span class="strip-item"><span>✦</span> ARTIFICIAL INTELLIGENCE</span>
+      <span class="strip-item"><span>✦</span> SCIENCE & NATURE</span>
+      <span class="strip-item"><span>✦</span> CULTURE & SOCIETY</span>
+      <span class="strip-item"><span>✦</span> PHILOSOPHY</span>
+      <span class="strip-item"><span>✦</span> STARTUP LIFE</span>
+      <span class="strip-item"><span>✦</span> TECHNOLOGY</span>
+      <span class="strip-item"><span>✦</span> DESIGN THINKING</span>
+      <span class="strip-item"><span>✦</span> ARTIFICIAL INTELLIGENCE</span>
+      <span class="strip-item"><span>✦</span> SCIENCE & NATURE</span>
+      <span class="strip-item"><span>✦</span> CULTURE & SOCIETY</span>
+      <span class="strip-item"><span>✦</span> PHILOSOPHY</span>
+      <span class="strip-item"><span>✦</span> STARTUP LIFE</span>
+    </div>
+  </div>
+  <div class="section section-pad">
+    <div class="section-eyebrow">Featured Stories</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;">
+      <h2 class="section-title">Trending <span class="accent">Right Now</span></h2>
+      <button class="btn btn-ghost" onclick="showPage('blog')">View All Stories →</button>
+    </div>
+    <div class="posts-grid" id="home-grid"></div>
+  </div>
+  <div class="section section-pad" style="padding-top:0;">
+    <div class="section-eyebrow">Explore</div>
+    <h2 class="section-title" style="margin-bottom:32px;">Browse by <span class="accent">Category</span></h2>
+    <div id="cat-showcase" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: BLOG ═══════════ -->
+<div class="page" id="page-blog">
+  <div class="section" style="padding-top:90px;padding-bottom:80px;">
+    <div style="margin-bottom:36px;">
+      <div class="section-eyebrow">All Stories</div>
+      <h1 class="section-title">The <span class="accent">Feed</span></h1>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-chip active" onclick="filterCat('All',this)">All</button>
+      <div class="search-wrap" style="margin-left:auto;">
+        <input type="text" id="search-inp" placeholder="Search stories..." oninput="doSearch(this.value)"/>
+      </div>
+    </div>
+    <div class="posts-grid" id="blog-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: SINGLE POST ═══════════ -->
+<div class="page" id="page-post">
+  <div class="post-page">
+    <div class="post-breadcrumb">
+      <a onclick="goBack()">← Stories</a> / <span id="bc-cat">Category</span>
+    </div>
+    <div class="post-cat-pill" id="post-cat-pill">General</div>
+    <h1 class="post-h1" id="single-title">Loading…</h1>
+    <div class="post-meta-bar">
+      <div class="post-author-av-lg" id="single-avatar">A</div>
+      <div class="post-author-block">
+        <div class="post-author-nm" id="single-author">Author</div>
+        <div class="post-author-dt" id="single-date">Date</div>
+      </div>
+      <div class="post-meta-pills">
+        <span class="meta-pill">👁 <span id="single-views">0</span></span>
+        <span class="meta-pill">❤ <span id="single-likes">0</span></span>
+        <span class="meta-pill">⏱ <span id="single-rt">1</span> min</span>
+      </div>
+    </div>
+    <div class="post-cover" id="single-cover">🌌</div>
+    <div class="post-content" id="single-content"></div>
+    <div class="tag-pills" id="single-tags" style="margin:24px 0;"></div>
+    <div class="post-actions">
+      <button class="like-btn" id="like-btn" onclick="likePost()">❤ Like &nbsp;<span id="like-num">0</span></button>
+      <button class="share-btn" onclick="copyLink()">🔗 Copy Link</button>
+      <span style="margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--text-dim);">Thanks for reading!</span>
+    </div>
+    <div class="comments-section">
+      <h2 class="comments-title">Discussion <span id="comment-count-badge" style="font-size:16px;color:var(--text-dim);"></span></h2>
+      <div class="comment-form">
+        <div class="comment-form-title">// Leave a comment</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name *</label>
+            <input class="form-input" id="c-name" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" id="c-email" type="email" placeholder="optional"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Comment *</label>
+          <textarea class="form-input" id="c-text" rows="4" placeholder="Share your thoughts…" style="resize:vertical;"></textarea>
+        </div>
+        <button class="btn btn-cyan" onclick="postComment()">Post Comment</button>
+      </div>
+      <div id="comments-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: EDITOR ═══════════ -->
+<div class="page" id="page-editor">
+  <div class="editor-page">
+    <div class="editor-topbar">
+      <h1 class="editor-heading" id="editor-heading">// New Story</h1>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn-ghost" onclick="saveDraft()">Save Draft</button>
+        <button class="btn btn-cyan" onclick="publishPost()">Publish →</button>
+      </div>
+    </div>
+    <input type="hidden" id="edit-id"/>
+    <div class="editor-layout">
+      <div class="editor-main">
+        <div>
+          <label class="form-label" style="display:block;margin-bottom:6px;">Title</label>
+          <input class="editor-title-input" id="e-title" type="text" placeholder="Your story title…"/>
+        </div>
+        <div>
+          <label class="form-label" style="display:block;margin-bottom:6px;">Excerpt</label>
+          <input class="editor-excerpt-input" id="e-excerpt" type="text" placeholder="One-line hook for readers…"/>
+        </div>
+        <div>
+          <label class="form-label" style="display:block;margin-bottom:6px;">Content</label>
+          <textarea class="editor-content-area" id="e-content" placeholder="Write your story here…&#10;&#10;Use ## for headings, > for quotes, **bold**, _italic_"></textarea>
+        </div>
+      </div>
+      <div class="editor-sidebar">
+        <div class="sidebar-panel">
+          <div class="panel-title">Status</div>
+          <div class="status-row">
+            <button class="status-chip draft active" id="s-draft" onclick="setStatus('draft')">Draft</button>
+            <button class="status-chip publish" id="s-publish" onclick="setStatus('published')">Publish</button>
+          </div>
+        </div>
+        <div class="sidebar-panel">
+          <div class="panel-title">Details</div>
+          <div class="form-group">
+            <label class="form-label">Author</label>
+            <input class="form-input" id="e-author" placeholder="Your name" value="Anonymous"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="e-category">
+              <option>Technology</option><option>Design</option><option>Science</option>
+              <option>Culture</option><option>AI</option><option>Life</option>
+              <option>Startup</option><option>Philosophy</option><option>General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tags (comma separated)</label>
+            <input class="form-input" id="e-tags" placeholder="ai, future, tech"/>
+          </div>
+        </div>
+        <div class="sidebar-panel">
+          <div class="panel-title">Cover Image</div>
+          <div class="cover-drop" onclick="document.getElementById('cover-input').click()">
+            <div class="icon">🖼️</div>
+            <p>Click to upload<br/><span style="font-size:10px;">(max 5MB)</span></p>
+            <img id="cover-preview" src="" alt=""/>
+          </div>
+          <input type="file" id="cover-input" accept="image/*" style="display:none;" onchange="uploadCover(this)"/>
+          <input type="hidden" id="e-cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: DASHBOARD (all users) ═══════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-page">
+    <div class="dash-header">
+      <h1 class="dash-title">Dashboard</h1>
+      <p class="dash-subtitle">// your writing analytics</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card c1"><div class="stat-emoji">📝</div><span class="stat-num" id="d-posts">—</span><span class="stat-label">Published</span></div>
+      <div class="stat-card c2"><div class="stat-emoji">✏️</div><span class="stat-num" id="d-drafts">—</span><span class="stat-label">Drafts</span></div>
+      <div class="stat-card c3"><div class="stat-emoji">👁</div><span class="stat-num" id="d-views">—</span><span class="stat-label">Total Views</span></div>
+      <div class="stat-card c4"><div class="stat-emoji">❤️</div><span class="stat-num" id="d-likes">—</span><span class="stat-label">Total Likes</span></div>
+      <div class="stat-card c5"><div class="stat-emoji">💬</div><span class="stat-num" id="d-comments">—</span><span class="stat-label">Comments</span></div>
+    </div>
+    <div class="dash-table-card">
+      <div class="dash-table-header">
+        <span class="dash-table-title">My Posts</span>
+        <button class="btn btn-cyan btn-sm" onclick="openEditor()">+ New Post</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Likes</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="dash-tbody">
+          <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-dim);font-family:var(--f-mono);font-size:12px;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: ADMIN (admin only) ═══════════ -->
+<div class="page" id="page-admin">
+  <div class="dashboard-page">
+    <div class="dash-header" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h1 class="dash-title" style="background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Admin Panel</h1>
+        <p class="dash-subtitle">// full platform control</p>
+      </div>
+      <div style="background:rgba(255,45,120,0.1);border:1px solid rgba(255,45,120,0.3);border-radius:var(--radius-full);padding:8px 20px;font-family:var(--f-mono);font-size:11px;color:var(--neon-pink);">🔴 ADMIN ACCESS</div>
+    </div>
+
+    <!-- Admin stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr);">
+      <div class="stat-card c1"><div class="stat-emoji">📝</div><span class="stat-num" id="ad-posts">—</span><span class="stat-label">Published</span></div>
+      <div class="stat-card c2"><div class="stat-emoji">✏️</div><span class="stat-num" id="ad-drafts">—</span><span class="stat-label">Drafts</span></div>
+      <div class="stat-card c3"><div class="stat-emoji">👁</div><span class="stat-num" id="ad-views">—</span><span class="stat-label">Total Views</span></div>
+      <div class="stat-card c4"><div class="stat-emoji">👥</div><span class="stat-num" id="ad-users">—</span><span class="stat-label">Users</span></div>
+      <div class="stat-card c5"><div class="stat-emoji">💬</div><span class="stat-num" id="ad-comments">—</span><span class="stat-label">Comments</span></div>
+    </div>
+
+    <!-- Users table -->
+    <div class="dash-table-card" style="margin-bottom:24px;">
+      <div class="dash-table-header">
+        <span class="dash-table-title">All Users</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Email</th><th>Username</th><th>Role</th><th>Joined</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="admin-users-tbody">
+          <tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-dim);font-family:var(--f-mono);font-size:12px;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- All posts table -->
+    <div class="dash-table-card">
+      <div class="dash-table-header">
+        <span class="dash-table-title">All Posts</span>
+        <button class="btn btn-cyan btn-sm" onclick="openEditor()">+ New Post</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="admin-posts-tbody">
+          <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-dim);font-family:var(--f-mono);font-size:12px;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="main-footer" style="display:none;">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name" onclick="showPage('home')">NEXUS</div>
+      <p class="footer-desc">The next-generation blogging platform for writers who want to make an impact. Powered by MongoDB Atlas.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">🏠 Home</a></li>
+        <li><a onclick="showPage('blog')">📖 Stories</a></li>
+        <li><a onclick="openEditor()">✍️ Write</a></li>
+        <li><a onclick="showPage('dashboard')">📊 Dashboard</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Categories</div>
+      <ul class="footer-links" id="footer-cats">
+        <li><a>Technology</a></li><li><a>Design</a></li>
+        <li><a>AI</a></li><li><a>Culture</a></li>
+      </ul>
+    </div>
+   <div>
+  <div class="footer-col-title">Connect</div>
+  <ul class="footer-links">
+    <li><a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter" style="width:16px;color:var(--neon-cyan);"></i> Twitter / X</a></li>
+    <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram" style="width:16px;color:var(--neon-pink);"></i> Instagram</a></li>
+    <li><a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-linkedin" style="width:16px;color:var(--neon-blue);"></i> LinkedIn</a></li>
+    <li><a href="https://github.com" target="_blank"><i class="fa-brands fa-github" style="width:16px;color:var(--text-muted);"></i> GitHub</a></li>
+  </ul>
+</div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span class="footer-neon">NEXUS</span> — All Rights Reserved.</p>
+<p>Made  by <span style="color:var(--neon-purple);">SURYAPRAKASH K</span></p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
