@@ -33,3 +33,10 @@ public/
 If you open the frontend with VS Code Live Server (`127.0.0.1:5500`–`5503`), keep the Node backend running in a separate terminal with `npm run dev`. The frontend detects Live Server and sends API requests to port `3000`.
 
 The environment file contains credentials and must stay private. Public stories are readable without an account. Writing and dashboard features use an account; the reading list is saved in the current browser.
+
+## Deploy the frontend to Netlify Drop
+
+1. Keep the Express API deployed on Render. The public frontend proxies `/api/*` and `/uploads/*` to `https://nexusblog-9hx1.onrender.com` using `public/_redirects`.
+2. Drag the `public` folder into [Netlify Drop](https://app.netlify.com/drop). The folder contains the root `index.html`, styles, scripts and proxy rules.
+3. Copy the new `https://<site-name>.netlify.app` address. In Render, open the `nexusblog` service's Environment settings and set `CORS_ORIGIN` to that exact origin (no trailing slash). Add any custom domain as another comma-separated origin, then redeploy the Render service.
+4. Check the Netlify URL and its `/api/stats` endpoint. When updating a manual Netlify deploy, drop the updated `public` folder again.
