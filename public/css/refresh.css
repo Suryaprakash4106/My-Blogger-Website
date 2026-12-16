@@ -1,60 +1,4 @@
-/* NEXUS — a lively field journal in forest, clay and warm paper. */
-:root {
-  --paper: #f7f3e9;
-  --paper-deep: #e9e4d7;
-  --ink: #18382f;
-  --muted: #68766e;
-  --line: #d4d7c9;
-  --card: #fffdf7;
-  --accent: #e5684d;
-  --accent-soft: #f8ddd2;
-  --mint: #d6e9dc;
-  --lavender: #e6e0d0;
-  --shadow: 0 18px 50px rgb(24 56 47 / 12%);
-  --radius: 10px;
-}
-
-[data-theme='dark'] {
-  --paper: #16221e;
-  --paper-deep: #202f29;
-  --ink: #f3f1e7;
-  --muted: #aab8ae;
-  --line: #3a4b42;
-  --card: #1d2a24;
-  --accent: #ff8b70;
-  --accent-soft: #49332e;
-  --mint: #31483b;
-  --lavender: #3b3a32;
-  --shadow: 0 18px 50px rgb(0 0 0 / 28%);
-}
-
-body {
-  background-image: radial-gradient(rgb(24 56 47 / 5%) .7px, transparent .7px);
-  background-size: 9px 9px;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  min-height: 72px;
-  padding-inline: clamp(1.25rem, 6vw, 6rem);
-  background: color-mix(in srgb, var(--paper) 93%, transparent);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.wordmark { font-size: 1.48rem; letter-spacing: -.09em; }
-.wordmark-dot { color: var(--accent); }
-.primary-nav { gap: clamp(1rem, 2.4vw, 2rem); }
-.primary-nav a { position: relative; padding: .45rem .1rem; font-weight: 600; }
-.primary-nav a::after {
-  position: absolute; right: 100%; bottom: .05rem; left: 0;
-  height: 2px; border-radius: 4px; background: var(--accent); content: '';
-  transition: right .22s ease;
-}
-.primary-nav a:hover::after, .primary-nav a[aria-current='page']::after { right: 0; }
-.header-actions { gap: .85rem; }
-
+/* Legacy page and component styles awaiting phased migration in Phases 2–4. */
 .button {
   min-height: 46px;
   padding: .68rem 1.15rem;
@@ -67,7 +11,7 @@ body {
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(24 56 47 / 16%); }
-.button.accent { background: var(--accent); border-color: var(--accent); color: #fffdf7; box-shadow: 0 3px 0 color-mix(in srgb, var(--accent), var(--ink) 24%); }
+.button.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent), var(--ink) 24%); }
 .button.accent:hover { box-shadow: 0 6px 14px color-mix(in srgb, var(--accent), transparent 65%); }
 .button.secondary { border-color: var(--line); background: var(--card); color: var(--ink); box-shadow: none; }
 .button.secondary:hover { border-color: var(--ink); background: var(--mint); }
@@ -204,10 +148,6 @@ th, td { border-color: var(--line); }
 .about-copy { font-size: clamp(1.25rem, 2vw, 1.55rem); }
 .dialog { border-radius: 10px; }
 .toast { border-left: 4px solid var(--accent); border-radius: 8px; }
-.site-footer { padding-inline: clamp(1.25rem, 6vw, 6rem); background: var(--paper); }
-.site-footer > div { min-width: 190px; }
-.footer-note { max-width: 360px; text-align: center; }
-
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float-in { from { opacity: 0; transform: translate(18px, 16px) rotate(5deg); } to { opacity: 1; transform: translate(0, 0) rotate(1.5deg); } }
 @keyframes gentle-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
@@ -219,11 +159,6 @@ th, td { border-color: var(--line); }
   .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .site-header { min-height: 64px; gap: .7rem; padding: .55rem 1rem; }
-  .primary-nav { gap: 1rem; }
-  .header-actions { gap: .45rem; }
-  .header-actions .button { min-height: 38px; padding: .42rem .65rem; font-size: .76rem; }
-  .menu-toggle { padding: .4rem; }
   .home-hero { grid-template-columns: 1fr; min-height: 0; gap: 1.8rem; padding: 5rem 1.25rem 3.5rem; }
   .home-hero::before { top: 1.45rem; left: 1.25rem; font-size: .58rem; }
   .hero-copy h1 { font-size: clamp(3.65rem, 15vw, 5.7rem); }
@@ -237,8 +172,6 @@ th, td { border-color: var(--line); }
   .stories-toolbar .search-input { width: 100%; }
   .toolbar { gap: .4rem; }
   .filter-button { padding: .43rem .65rem; }
-  .site-footer { align-items: flex-start; gap: 1rem; margin-top: 3rem; padding: 1.5rem 1.25rem; }
-  .footer-note { text-align: left; }
   .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
