@@ -1,18 +1,75 @@
 import { state } from './core/state.js';
 import { toast, escapeHTML } from './core/utils.js';
+import { initUI, closeMenus, initReveal } from './core/ui.js';
 import { openAuth, submitAuth, signOut } from './features/auth.js';
-import { homePage, storiesPage, postPage, savedPage, addComment, appreciate, toggleBookmark } from './features/posts.js';
+import { homePage, homeLoading, storiesPage, postPage, savedPage, addComment, appreciate, toggleBookmark } from './features/posts.js';
 import { editorPage, updatePreview, uploadCover, saveStory } from './features/editor.js';
 import { dashboardPage, adminPage, deletePost, moderate } from './features/dashboard.js';
 
 const root = document.querySelector('#main-content');
 const headerActions = document.querySelector('#header-actions');
+const mobileActions = document.querySelector('#mobile-actions');
 const dialog = document.querySelector('#auth-dialog');
 
+const icon = (name, className = '') => `<svg class="icon${className ? ` ${className}` : ''}" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
+
+function initials(user = state.user) {
+  const source = `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.username || 'N';
+  return source.split(/\s+/).slice(0, 2).map(part => part.charAt(0).toUpperCase()).join('') || 'N';
+}
+
 function renderHeader() {
-  headerActions.innerHTML = state.user
-    ? `<a class="text-button optional-action" href="#/saved">Reading list</a><span class="story-meta user-name">${escapeHTML(state.user.firstName || state.user.username)}</span><a class="button secondary optional-action" href="#/dashboard">My desk</a>${state.user.role === 'admin' ? '<a class="text-button optional-action" href="#/admin">Editor</a>' : ''}<button class="button" data-action="write">Write a story</button><button class="text-button" data-action="sign-out">Sign out</button>`
-    : `<button class="text-button" data-action="login">Sign in</button><button class="button" data-action="register">Join NEXUS</button>`;
+  const user = state.user;
+
+  if (!user) {
+    headerActions.innerHTML = `<button class="header-link" type="button" data-action="login">Sign in</button><button class="header-cta" type="button" data-action="register">Join NEXUS</button>`;
+    mobileActions.innerHTML = `<div class="mobile-auth">
+      <button class="mobile-cta" type="button" data-action="register">Join NEXUS ${icon('arrow-right')}</button>
+      <button class="mobile-secondary" type="button" data-action="login">Sign in</button>
+    </div>`;
+    return;
+  }
+
+  const firstName = user.firstName || user.username || 'Reader';
+  const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.username || 'NEXUS reader';
+  const username = user.username || '';
+  const avatar = `<span class="avatar" aria-hidden="true">${escapeHTML(initials(user))}</span>`;
+  const editorLink = user.role === 'admin'
+    ? `<a class="account-link" href="#/admin">Editor desk ${icon('arrow-right')}</a>`
+    : '';
+
+  headerActions.innerHTML = `<div class="account">
+    <button class="account-trigger" type="button" data-account-toggle aria-expanded="false" aria-controls="account-panel">
+      ${avatar}<span class="account-name">${escapeHTML(firstName)}</span>${icon('chevron-down')}
+    </button>
+    <div class="account-panel" id="account-panel" hidden>
+      <div class="account-meta">
+        <strong>${escapeHTML(fullName)}</strong>
+        ${username ? `<span>@${escapeHTML(username)}</span>` : ''}
+      </div>
+      <a class="account-link" href="#/saved">Reading list ${icon('arrow-right')}</a>
+      <a class="account-link" href="#/dashboard">My desk ${icon('arrow-right')}</a>
+      ${editorLink}
+      <button class="account-link is-primary" type="button" data-action="write">Write a story ${icon('arrow-up-right')}</button>
+      <div class="account-divider" role="presentation"></div>
+      <button class="account-link is-muted" type="button" data-action="sign-out">Sign out</button>
+    </div>
+  </div>`;
+
+  mobileActions.innerHTML = `<div class="mobile-account">
+      ${avatar}
+      <div>
+        <strong>${escapeHTML(fullName)}</strong>
+        ${username ? `<span>@${escapeHTML(username)}</span>` : ''}
+      </div>
+    </div>
+    <div class="mobile-actions-list">
+      <a class="mobile-action" href="#/saved">Reading list ${icon('arrow-right')}</a>
+      <a class="mobile-action" href="#/dashboard">My desk ${icon('arrow-right')}</a>
+      ${user.role === 'admin' ? `<a class="mobile-action" href="#/admin">Editor desk ${icon('arrow-right')}</a>` : ''}
+      <button class="mobile-action mobile-action--primary" type="button" data-action="write">Write a story ${icon('arrow-up-right')}</button>
+      <button class="mobile-action mobile-action--muted" type="button" data-action="sign-out">Sign out</button>
+    </div>`;
 }
 
 function routeInfo() {
@@ -23,6 +80,7 @@ function routeInfo() {
 }
 
 async function render() {
+  closeMenus();
   renderHeader();
   const { page, id, params } = routeInfo();
   document.querySelectorAll('[data-nav]').forEach(link => {
@@ -36,7 +94,10 @@ async function render() {
     return;
   }
   try {
-    if (page === 'home') root.innerHTML = await homePage();
+    if (page === 'home') {
+      root.innerHTML = homeLoading();
+      root.innerHTML = await homePage();
+    }
     else if (page === 'stories') root.innerHTML = await storiesPage({ category: params.get('category') || 'All', search: params.get('search') || '', page: Number(params.get('page')) || 1 });
     else if (page === 'story' && id) root.innerHTML = await postPage(id);
     else if (page === 'write') root.innerHTML = await editorPage(id);
@@ -45,6 +106,7 @@ async function render() {
     else if (page === 'saved') root.innerHTML = await savedPage();
     else if (page === 'about') root.innerHTML = `<section class="page-shell"><span class="eyebrow">A note from the editors</span><h1 class="page-heading">The internet could use<br><em>more thoughtful corners.</em></h1><p class="about-copy">NEXUS is a home for people who like to follow an idea until it becomes something worth sharing. We believe the best writing makes space for curiosity, craft and <em>conversation.</em></p><p><a class="button" href="#/stories">Read a story</a></p></section>`;
     else root.innerHTML = '<section class="page-shell"><h1 class="page-heading">This page wandered off.</h1><a href="#/">Back home</a></section>';
+    initReveal(root);
   } catch (error) {
     root.innerHTML = `<section class="page-shell"><h1 class="page-heading">Something interrupted the reading.</h1><p>${escapeHTML(error.message)}</p><button class="button" data-action="retry">Try again</button></section>`;
   }
@@ -58,7 +120,17 @@ function goToStories({ category = 'All', search = '', page = 1 } = {}) {
   location.hash = `#/stories${query.size ? `?${query}` : ''}`;
 }
 
-window.addEventListener('hashchange', render);
+initUI();
+
+document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement && event.target.classList.contains('cover-art__img')) event.target.remove();
+}, true);
+
+window.addEventListener('hashchange', () => {
+  closeMenus();
+  render();
+});
+
 document.addEventListener('click', async event => {
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (!action) return;
@@ -106,23 +178,9 @@ document.addEventListener('submit', async event => {
 document.addEventListener('input', event => {
   if (event.target.id === 'post-content') updatePreview(event.target.value);
 });
+
 document.addEventListener('change', event => {
   if (event.target.id === 'cover-file') uploadCover(event.target);
 });
 
-document.querySelector('#theme-toggle').addEventListener('click', event => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('nexus_theme', next);
-  event.currentTarget.textContent = `Switch to ${next === 'dark' ? 'light' : 'dark'} mode`;
-});
-document.querySelector('#menu-toggle').addEventListener('click', event => {
-  const nav = document.querySelector('.primary-nav');
-  const open = nav.classList.toggle('open');
-  event.currentTarget.setAttribute('aria-expanded', String(open));
-});
-
-const savedTheme = localStorage.getItem('nexus_theme') || 'light';
-document.documentElement.dataset.theme = savedTheme;
-document.querySelector('#theme-toggle').textContent = `Switch to ${savedTheme === 'dark' ? 'light' : 'dark'} mode`;
-if (location.hash) render(); else render();
+render();

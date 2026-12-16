@@ -1,7 +1,13 @@
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+export const icon = (name, className = '') => `<svg class="icon${className ? ` ${className}` : ''}" aria-hidden="true" focusable="false"><use href="#icon-${name}"></use></svg>`;
 export const dateLabel = value => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value));
 export const readMinutes = text => Math.max(1, Math.ceil(String(text || '').trim().split(/\s+/).filter(Boolean).length / 220));
 export const slug = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function formatCount(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return '—';
+  return new Intl.NumberFormat(undefined, number >= 1000 ? { notation: 'compact', maximumFractionDigits: 1 } : undefined).format(number);
+}
 
 export function markdownToHTML(markdown = '') {
   const safe = escapeHTML(markdown);
