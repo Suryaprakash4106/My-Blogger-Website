@@ -3,33 +3,104 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f3e9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2f1ec" />
     <meta name="description" content="NEXUS is an independent journal for curious minds. Read slowly. Think freely." />
     <title>NEXUS — Stories for curious minds</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('nexus_theme');
+          const theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0d0e12' : '#f2f1ec');
+        } catch (_) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/main.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+    </svg>
+
     <a class="skip-link" href="#main-content">Skip to stories</a>
-    <header class="site-header">
-      <a class="wordmark" href="#/" aria-label="NEXUS home">NEXUS<span class="wordmark-dot">.</span></a>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#/" data-nav="home">Home</a>
-        <a href="#/stories" data-nav="stories">Stories</a>
-        <a href="#/about" data-nav="about">About</a>
-      </nav>
-      <div class="header-actions" id="header-actions"></div>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#/" aria-label="NEXUS home">NEXUS<span class="wordmark-dot">.</span></a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/stories" data-nav="stories">Stories</a>
+          <a href="#/about" data-nav="about">About</a>
+        </nav>
+        <div class="header-tools">
+          <div class="header-actions" id="header-actions"></div>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+            <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          </button>
+          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+            <svg class="icon menu-icon-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+            <svg class="icon menu-icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
     </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#/" data-nav="home" data-index="01">Home</a>
+          <a href="#/stories" data-nav="stories" data-index="02">Stories</a>
+          <a href="#/about" data-nav="about" data-index="03">About</a>
+        </nav>
+        <div class="mobile-actions" id="mobile-actions"></div>
+        <p class="mobile-menu-note">Independent ideas · Since 2025</p>
+      </div>
+    </div>
+
     <main id="main-content" tabindex="-1"><div class="loading-state">Opening the journal…</div></main>
+
     <footer class="site-footer">
-      <div><a class="wordmark" href="#/">NEXUS<span class="wordmark-dot">.</span></a><p>A little more room for thought.</p></div>
-      <span class="footer-note">Made for readers and the people who write for them.</span>
-      <button class="text-button" id="theme-toggle" type="button">Switch to dark mode</button>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="wordmark" href="#/" aria-label="NEXUS home">NEXUS<span class="wordmark-dot">.</span></a>
+            <p class="footer-tagline">A little more room for thought.</p>
+          </div>
+          <nav class="footer-cols" aria-label="Footer navigation">
+            <div class="footer-col">
+              <span class="footer-kicker">Journal</span>
+              <a href="#/stories">Stories</a>
+              <a href="#/about">About</a>
+            </div>
+            <div class="footer-col">
+              <span class="footer-kicker">Your desk</span>
+              <a href="#/saved">Reading list</a>
+              <button type="button" data-action="start-writing">Write with us</button>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>Independent ideas · Since 2025</span>
+          <span class="footer-note">Made for readers and the people who write for them.</span>
+        </div>
+      </div>
     </footer>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <dialog class="dialog" id="auth-dialog" aria-labelledby="auth-title"></dialog>
   </body>
